@@ -7,6 +7,13 @@ format:
     toc: true
   pdf:
     output-file: coppock_leeper_mullinix_2018_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     number-sections: true
     keep-tex: false
@@ -141,7 +148,11 @@ failures <- tibble::tribble(
 )
 k <- kable(failures, booktabs = TRUE, caption = "Every way the deposited archive fails in a current R session")
 if (latex_out) {
-  k <- k |> kable_styling(latex_options = c("striped", "hold_position", "scale_down"))
+  k <- k |>
+    kable_styling(latex_options = c("striped", "hold_position"), font_size = 9) |>
+    column_spec(1, width = "3.6cm") |>
+    column_spec(2, width = "5.4cm") |>
+    column_spec(3, width = "4.4cm")
 }
 k
 ```
@@ -171,7 +182,7 @@ k <- kable(verdict, booktabs = TRUE, caption = "Reproduction verdict by componen
 if (latex_out) {
   k <- k |>
     kable_styling(latex_options = c("striped", "hold_position", "scale_down")) |>
-    column_spec(2, width = "9cm")
+    column_spec(2, width = "8.4cm")
 }
 k
 ```
@@ -263,7 +274,10 @@ coverage <- gt |>
   rename(Component = group)
 k <- kable(coverage, booktabs = TRUE, caption = "Ground truth coverage")
 if (latex_out) {
-  k <- k |> kable_styling(latex_options = c("striped", "hold_position"))
+  k <- k |>
+    kable_styling(latex_options = c("striped", "hold_position"), font_size = 9) |>
+    column_spec(1, width = "3.8cm") |>
+    column_spec(2:5, width = "2.3cm")
 }
 k
 ```
@@ -364,7 +378,14 @@ t1 <- table_1 |>
 k <- kable(t1, booktabs = TRUE, align = "lrrrrrr",
            caption = "Table 1 as the rewrite produces it. Every cell matches the published table.")
 if (latex_out) {
-  k <- k |> kable_styling(latex_options = c("striped", "hold_position", "scale_down"))
+  k <- k |>
+    kable_styling(latex_options = c("striped", "hold_position"), font_size = 7) |>
+    column_spec(1, width = "3.6cm") |>
+    column_spec(2:3, width = "1.1cm") |>
+    column_spec(4, width = "1.9cm") |>
+    column_spec(5, width = "2.5cm") |>
+    column_spec(6, width = "1.3cm") |>
+    column_spec(7, width = "1.1cm")
 }
 k
 ```
@@ -432,8 +453,9 @@ k <- kable(intext, booktabs = TRUE, align = "llrrl",
            caption = "Every quantity the article states in prose")
 if (latex_out) {
   k <- k |>
-    kable_styling(latex_options = c("striped", "hold_position", "scale_down")) |>
-    column_spec(2, width = "7cm")
+    kable_styling(latex_options = c("striped", "hold_position"), font_size = 9) |>
+    column_spec(1, width = "3.4cm") |>
+    column_spec(2, width = "5.4cm")
 }
 k
 ```

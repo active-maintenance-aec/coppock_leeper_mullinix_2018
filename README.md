@@ -721,21 +721,21 @@ Verification of the rewrite
 
 ## R Environment
 
-| Package    | Version |
-|:-----------|:--------|
-| tidyverse  | 2.0.0   |
-| dplyr      | 1.2.1   |
-| tidyr      | 1.3.2   |
-| readr      | 2.2.0   |
-| purrr      | 1.2.2   |
-| stringr    | 1.6.0   |
-| ggplot2    | 4.0.3   |
-| estimatr   | 2.0.1   |
-| broom      | 1.0.13  |
-| deming     | 1.4.1   |
-| lmtest     | 0.9.40  |
-| here       | 1.0.2   |
-| knitr      | 1.52    |
-| kableExtra | 1.4.1   |
+| Package    | Version    |
+|:-----------|:-----------|
+| tidyverse  | 2.0.0      |
+| dplyr      | 1.2.1      |
+| tidyr      | 1.3.2      |
+| readr      | 2.2.0      |
+| purrr      | 1.2.2      |
+| stringr    | 1.6.0      |
+| ggplot2    | 4.0.3      |
+| estimatr   | 2.0.1.9000 |
+| broom      | 1.0.13     |
+| deming     | 1.4.1      |
+| lmtest     | 0.9.40     |
+| here       | 1.0.2      |
+| knitr      | 1.52       |
+| kableExtra | 1.4.1      |
 
-Package versions under R version 4.6.2 (2026-10-29)
+Package versions under R version 4.6.1 (2026-06-24)
