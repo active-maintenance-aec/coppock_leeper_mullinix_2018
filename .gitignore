@@ -27,3 +27,6 @@ remaster/
 
 # Rendering README.qmd writes the report here too; the tracked copy is report/.
 /coppock_leeper_mullinix_2018_report.pdf
+
+# macOS Finder metadata
+.DS_Store
